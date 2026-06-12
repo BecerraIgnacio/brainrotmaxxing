@@ -1,0 +1,54 @@
+{
+  "name": "brainrotmaxxing-vscode",
+  "displayName": "BrainrotMaxxing",
+  "description": "Status bar + terminal launchers for the BrainrotMaxxing daemon. Your AI needs human supervision.",
+  "version": "0.1.0",
+  "publisher": "brainrotmaxxing",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "brainrotmaxxing.runClaude",
+        "title": "BrainrotMaxxing: Run Claude Code"
+      },
+      {
+        "command": "brainrotmaxxing.runCodex",
+        "title": "BrainrotMaxxing: Run Codex"
+      },
+      {
+        "command": "brainrotmaxxing.runCustom",
+        "title": "BrainrotMaxxing: Run Custom Agent"
+      },
+      {
+        "command": "brainrotmaxxing.openWindow",
+        "title": "BrainrotMaxxing: Open Brainrot Window"
+      }
+    ],
+    "configuration": {
+      "title": "BrainrotMaxxing",
+      "properties": {
+        "brainrotmaxxing.customAgentCommand": {
+          "type": "string",
+          "default": "",
+          "description": "Command run by 'BrainrotMaxxing: Run Custom Agent' (wrapped with the CLI for event detection)."
+        },
+        "brainrotmaxxing.cliPath": {
+          "type": "string",
+          "default": "brainrotmaxxing",
+          "description": "Path to the brainrotmaxxing CLI (or 'node <abs>/bin/cli.js')."
+        },
+        "brainrotmaxxing.port": {
+          "type": "number",
+          "default": 48400,
+          "description": "Port of the local BrainrotMaxxing daemon."
+        }
+      }
+    }
+  }
+}

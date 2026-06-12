@@ -1,0 +1,35 @@
+{
+  "name": "brainrotmaxxing",
+  "version": "0.1.0",
+  "description": "Watch brainrot while your AI agent works. Get pulled back when it needs you.",
+  "author": "Ignacio Becerra",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BecerraIgnacio/brainrotmaxxing.git"
+  },
+  "homepage": "https://github.com/BecerraIgnacio/brainrotmaxxing#readme",
+  "bugs": "https://github.com/BecerraIgnacio/brainrotmaxxing/issues",
+  "keywords": [
+    "electron",
+    "ai",
+    "claude-code",
+    "codex",
+    "brainrot",
+    "productivity",
+    "shorts",
+    "agent"
+  ],
+  "main": "src/main.js",
+  "bin": {
+    "brainrotmaxxing": "bin/cli.js"
+  },
+  "scripts": {
+    "dev": "electron .",
+    "start": "electron .",
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}

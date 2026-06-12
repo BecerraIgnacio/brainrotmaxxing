@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The state machine is pure Node — no Electron download needed for tests.
+      - run: node --test
+      - name: Syntax-check all sources
+        shell: bash
+        run: |
+          for f in src/*.js bin/cli.js integrations/codex/notify.js integrations/vscode/extension.js; do
+            node --check "$f"
+          done

@@ -1,0 +1,44 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"<ABSOLUTE_PATH_TO_REPO>/bin/cli.js\" event --source claude-code --event prompt_submitted"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"<ABSOLUTE_PATH_TO_REPO>/bin/cli.js\" event --source claude-code --event needs_input"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"<ABSOLUTE_PATH_TO_REPO>/bin/cli.js\" event --source claude-code --event agent_stopped"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"<ABSOLUTE_PATH_TO_REPO>/bin/cli.js\" event --source claude-code --event agent_stopped"
+          }
+        ]
+      }
+    ]
+  }
+}
